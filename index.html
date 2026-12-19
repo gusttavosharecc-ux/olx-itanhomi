@@ -15,9 +15,19 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{font-family:'Poppins',Arial,sans-serif;background:var(--fundo);color:var(--texto)}
   button{font-family:inherit;cursor:pointer}
+  input,textarea,select{font-family:inherit}
+
+  .barra-usuario{background:var(--roxo-escuro);color:#fff;padding:9px 16px;
+    display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+  .barra-usuario .quem{display:flex;align-items:center;gap:9px;font-weight:600}
+  .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff;
+    display:grid;place-items:center;font-size:16px;color:var(--roxo);font-weight:800;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .barra-usuario button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px}
 
   .hero{background:linear-gradient(150deg,var(--roxo),var(--roxo-escuro));color:#fff;
-    padding:38px 18px 30px;text-align:center;position:relative;overflow:hidden}
+    padding:34px 18px 28px;text-align:center;position:relative;overflow:hidden}
   .hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
     background:rgba(255,122,0,.28);right:-120px;top:-160px}
   .logo{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#fff;
@@ -32,6 +42,7 @@
   .btn{border:none;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:700;text-decoration:none;display:inline-block}
   .btn-laranja{background:var(--laranja);color:#fff}
   .btn-verde{background:#25d366;color:#fff}
+  .btn-roxo{background:var(--roxo);color:#fff}
   .numeros{display:flex;gap:10px;justify-content:center;margin-top:24px;position:relative;z-index:1;flex-wrap:wrap}
   .numero{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
     border-radius:14px;padding:10px 18px;font-size:13px}
@@ -41,7 +52,7 @@
     backdrop-filter:blur(10px);padding:14px 16px 10px;border-bottom:1px solid var(--linha)}
   .busca{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#fff;
     border:1px solid var(--linha);border-radius:999px;padding:0 18px}
-  .busca input{flex:1;border:none;outline:none;font-size:15px;padding:14px 0;font-family:inherit;background:none}
+  .busca input{flex:1;border:none;outline:none;font-size:15px;padding:14px 0;background:none}
   .categorias{max-width:760px;margin:12px auto 2px;display:flex;gap:8px;overflow-x:auto;
     padding-bottom:4px;scrollbar-width:none}
   .categorias::-webkit-scrollbar{display:none}
@@ -50,13 +61,16 @@
   .categorias button.ativo{background:var(--roxo);border-color:var(--roxo);color:#fff;font-weight:700}
 
   main{max-width:760px;margin:0 auto;padding:20px 14px 20px}
-  .secao{font-size:20px;font-weight:800;margin:8px 2px 14px}
+  .secao{font-size:20px;font-weight:800;margin:14px 2px 14px}
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
   .anuncio{background:var(--card);border:1px solid var(--linha);border-radius:18px;overflow:hidden;
     box-shadow:0 2px 10px rgba(74,6,127,.06);animation:surge .3s ease both;display:flex;flex-direction:column}
   @keyframes surge{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .anuncio .foto{height:150px;background:linear-gradient(145deg,#efe7ff,#ffe9d6)}
-  .anuncio .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .anuncio .foto{height:150px;background:linear-gradient(145deg,#efe7ff,#ffe9d6);position:relative}
+  .anuncio .foto img,.anuncio .foto video{width:100%;height:100%;object-fit:cover;display:block}
+  .selo-estado{position:absolute;top:10px;left:10px;background:var(--verde);color:#fff;
+    font-size:11px;font-weight:800;border-radius:7px;padding:4px 9px;text-transform:uppercase}
+  .selo-estado.usado{background:#5b5470}
   .anuncio .corpo{padding:14px;display:flex;flex-direction:column;flex:1}
   .tag{align-self:flex-start;background:#f1e8ff;color:var(--roxo);font-size:11px;font-weight:700;
     border-radius:6px;padding:3px 8px;text-transform:uppercase;letter-spacing:.4px}
@@ -64,6 +78,8 @@
   .anuncio .desc{color:var(--suave);font-size:13px;line-height:1.5;flex:1}
   .anuncio .preco{color:var(--verde);font-weight:800;font-size:19px;margin-top:10px}
   .anuncio .local{color:var(--suave);font-size:12.5px;margin-top:3px}
+  .anuncio .vendedor{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:13px;font-weight:600}
+  .anuncio .vendedor .avatar{width:28px;height:28px;font-size:13px}
   .anuncio .contato{margin-top:12px;width:100%;background:#25d366;color:#fff;border:none;
     border-radius:11px;padding:11px;font-size:14px;font-weight:700}
   .vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:46px 16px}
@@ -76,13 +92,73 @@
   .aviso{background:#fff7e8;border:1px solid #ffe1ae;border-radius:13px;padding:13px 15px;
     font-size:14px;color:#7a5200;margin-top:14px;line-height:1.55}
 
-  footer{text-align:center;color:var(--suave);font-size:13px;padding:26px 16px 110px;line-height:1.8}
+  /* chat */
+  .chat-caixa{border:1px solid var(--linha);border-radius:14px;background:#faf8ff;
+    height:320px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .msg{display:flex;gap:9px;align-items:flex-end;max-width:88%}
+  .msg .avatar{width:30px;height:30px;font-size:13px;flex:0 0 30px}
+  .balao{background:#fff;border:1px solid var(--linha);border-radius:15px 15px 15px 4px;
+    padding:9px 13px;font-size:14px;line-height:1.45}
+  .balao b{display:block;font-size:12px;color:var(--roxo)}
+  .balao small{color:var(--suave);font-size:11px}
+  .msg.minha{align-self:flex-end;flex-direction:row-reverse}
+  .msg.minha .balao{background:#e9dcff;border-color:#d6bfff;border-radius:15px 15px 4px 15px}
+  .chat-enviar{display:flex;gap:9px;margin-top:12px}
+  .chat-enviar input{flex:1;border:1px solid var(--linha);border-radius:999px;
+    padding:13px 17px;font-size:14.5px;outline:none}
+  .chat-enviar button{background:var(--roxo);color:#fff;border:none;border-radius:999px;
+    padding:0 22px;font-weight:700}
+
+  footer{text-align:center;color:var(--suave);font-size:13px;padding:26px 16px 120px;line-height:1.8}
+  footer button{background:none;border:none;color:var(--suave);text-decoration:underline;font-size:13px}
   #anunciar-fixo{position:fixed;left:14px;right:14px;bottom:14px;z-index:40;max-width:732px;
     margin:0 auto;background:var(--laranja);color:#fff;border:none;border-radius:16px;
     padding:16px;font-size:16px;font-weight:800;box-shadow:0 14px 30px rgba(255,122,0,.45)}
+
+  /* modais */
+  .fundo-modal{display:none;position:fixed;inset:0;background:rgba(36,27,51,.55);z-index:80;
+    align-items:flex-end;justify-content:center}
+  .fundo-modal.aberto{display:flex}
+  .modal{background:#fff;width:100%;max-width:520px;max-height:93vh;overflow:auto;
+    border-radius:24px 24px 0 0;padding:24px 22px 28px;animation:sobe .28s ease}
+  @keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .modal h2{font-size:21px;margin-bottom:6px}
+  .modal .sub{color:var(--suave);font-size:14px;margin-bottom:16px;line-height:1.5}
+  .campo{width:100%;border:1px solid var(--linha);border-radius:12px;padding:13px 14px;
+    font-size:15px;outline:none;margin-bottom:11px;background:#fff}
+  .campo:focus{border-color:var(--roxo)}
+  label.rotulo{display:block;font-size:13px;font-weight:600;color:var(--suave);margin-bottom:6px}
+  .foto-perfil{display:flex;align-items:center;gap:14px;margin-bottom:15px}
+  .foto-perfil .avatar{width:72px;height:72px;font-size:30px;border:3px solid var(--linha)}
+  .foto-perfil label{background:#f1e8ff;color:var(--roxo);border-radius:999px;
+    padding:10px 17px;font-weight:700;font-size:13.5px;cursor:pointer}
+  .codigo-demo{background:#eafaf1;border:1px dashed var(--verde);border-radius:12px;
+    padding:12px 15px;font-size:14px;margin-bottom:13px;line-height:1.55}
+  .codigo-demo b{font-size:20px;letter-spacing:3px}
+  .btn-cheio{width:100%;border:none;border-radius:13px;padding:15px;font-size:15.5px;
+    font-weight:800;margin-top:6px}
+  .btn-cancelar{width:100%;background:none;border:none;color:var(--suave);padding:12px;font-size:14px}
+  .duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .previa-midia{width:100%;max-height:210px;object-fit:cover;border-radius:13px;
+    margin-bottom:11px;display:none}
+  .lista-admin{border:1px solid var(--linha);border-radius:13px;padding:6px 14px;margin-bottom:14px}
+  .lista-admin .linha{display:flex;justify-content:space-between;align-items:center;
+    padding:10px 0;border-bottom:1px solid var(--linha);font-size:14px;gap:10px}
+  .lista-admin .linha:last-child{border-bottom:none}
+  .lista-admin button{background:#ffe9e9;color:#c1121f;border:none;border-radius:8px;
+    padding:6px 11px;font-weight:700;font-size:12.5px}
+  #aviso-flutuante{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:100;
+    background:var(--texto);color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;
+    font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+  #aviso-flutuante.mostrar{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
+
+<div class="barra-usuario">
+  <div class="quem" id="quem"></div>
+  <button id="btn-conta" onclick="acaoConta()">Entrar / Criar conta</button>
+</div>
 
 <header class="hero">
   <div class="logo"><b>OL<i>X</i></b></div>
@@ -90,7 +166,7 @@
   <p class="slogan">COMPRA • VENDA • ANÚNCIOS • NEGÓCIOS</p>
   <p>📢 Grupo de compra e venda de Itanhomi — classificados, compre, venda e divulgue 🤝</p>
   <div class="acoes">
-    <button class="btn btn-laranja" onclick="anunciar()">📣 Anunciar grátis</button>
+    <button class="btn btn-laranja" onclick="abrirPublicar()">📣 Anunciar grátis</button>
     <button class="btn btn-verde" onclick="entrarGrupo()">💬 Entrar no grupo</button>
   </div>
   <div class="numeros">
@@ -109,6 +185,16 @@
   <h2 class="secao">Anúncios em destaque</h2>
   <div class="grade" id="grade"></div>
 
+  <section class="bloco" id="chat">
+    <h2>💬 Chat geral da comunidade</h2>
+    <div class="chat-caixa" id="chat-caixa"></div>
+    <div class="chat-enviar">
+      <input id="chat-texto" placeholder="Escreva sua mensagem..." maxlength="300"
+             onkeydown="if(event.key==='Enter')enviarChat()">
+      <button onclick="enviarChat()">Enviar</button>
+    </div>
+  </section>
+
   <section class="bloco">
     <h2>⚠️ Regras importantes</h2>
     <ul>
@@ -120,63 +206,267 @@
     </ul>
     <div class="aviso">💡 Dica: anúncio com foto boa e preço vende muito mais rápido. Capriche na foto!</div>
   </section>
-
-  <section class="bloco">
-    <h2>Como anunciar</h2>
-    <p>1. Toque em <b>Anunciar grátis</b> aqui no site.<br>
-       2. Preencha o que você quer vender ou divulgar.<br>
-       3. A mensagem chega pronta no WhatsApp dos administradores.<br>
-       4. Seu anúncio entra no grupo e aqui no site.</p>
-  </section>
 </main>
 
 <footer>
   OLX Itanhomi — compra, venda e divulgação da nossa cidade<br>
-  Feito para a comunidade de Itanhomi e região
+  Feito para a comunidade de Itanhomi e região<br>
+  <button onclick="abrirAdmin()">🔐 Área de administradores</button>
 </footer>
 
-<button id="anunciar-fixo" onclick="anunciar()">📣 Quero anunciar grátis</button>
+<button id="anunciar-fixo" onclick="abrirPublicar()">📣 Quero anunciar grátis</button>
+
+<!-- LOGIN / CADASTRO -->
+<div class="fundo-modal" id="modal-login">
+  <div class="modal">
+    <div id="login-passo-1">
+      <h2>Criar conta / Entrar</h2>
+      <p class="sub">Informe seu nome e telefone. Enviaremos um código de confirmação por SMS para validar seu login.</p>
+      <div class="foto-perfil">
+        <div class="avatar" id="previa-avatar">👤</div>
+        <label for="foto-input">📷 Foto de perfil</label>
+        <input type="file" id="foto-input" accept="image/*" hidden onchange="lerFotoPerfil(this)">
+      </div>
+      <label class="rotulo">Seu nome</label>
+      <input class="campo" id="login-nome" placeholder="Ex.: Maria Silva">
+      <label class="rotulo">Número de telefone (WhatsApp)</label>
+      <input class="campo" id="login-telefone" placeholder="(33) 99999-9999" inputmode="tel">
+      <button class="btn-cheio btn-roxo" onclick="enviarCodigo()">Enviar código por SMS</button>
+      <button class="btn-cancelar" onclick="fecharModal('modal-login')">Cancelar</button>
+    </div>
+    <div id="login-passo-2" style="display:none">
+      <h2>Confirme o código</h2>
+      <p class="sub">Digite o código de 6 dígitos enviado por SMS para <b id="telefone-confirmacao"></b>.</p>
+      <div class="codigo-demo" id="codigo-demo"></div>
+      <input class="campo" id="login-codigo" placeholder="000000" inputmode="numeric" maxlength="6"
+             style="text-align:center;font-size:24px;letter-spacing:6px;font-weight:800">
+      <button class="btn-cheio btn-roxo" onclick="confirmarCodigo()">Confirmar e entrar</button>
+      <button class="btn-cancelar" onclick="voltarPasso1()">← Corrigir número</button>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLICAR ANÚNCIO -->
+<div class="fundo-modal" id="modal-publicar">
+  <div class="modal">
+    <h2>Publicar anúncio</h2>
+    <p class="sub">Preencha os dados do produto. Foto ou vídeo ajuda muito a vender.</p>
+    <img class="previa-midia" id="previa-foto">
+    <video class="previa-midia" id="previa-video" controls></video>
+    <label class="rotulo">Foto ou vídeo do produto</label>
+    <input class="campo" type="file" id="pub-midia" accept="image/*,video/*" onchange="lerMidia(this)">
+    <label class="rotulo">Título do anúncio</label>
+    <input class="campo" id="pub-titulo" placeholder="Ex.: Celular Samsung A14, 128GB">
+    <div class="duas-colunas">
+      <div>
+        <label class="rotulo">Preço (R$)</label>
+        <input class="campo" id="pub-preco" placeholder="Ex.: 650" inputmode="decimal">
+      </div>
+      <div>
+        <label class="rotulo">Estado</label>
+        <select class="campo" id="pub-estado">
+          <option value="Novo">Novo</option>
+          <option value="Usado">Usado</option>
+        </select>
+      </div>
+    </div>
+    <label class="rotulo">Categoria</label>
+    <select class="campo" id="pub-categoria">
+      <option>Eletrônicos</option><option>Veículos</option><option>Casa e móveis</option>
+      <option>Artesanato</option><option>Delivery</option><option>Serviços</option>
+      <option>Empregos</option><option>Outros</option>
+    </select>
+    <label class="rotulo">Descrição</label>
+    <textarea class="campo" id="pub-desc" rows="3" placeholder="Descreva o produto: estado, tempo de uso, o que acompanha..."></textarea>
+    <button class="btn-cheio btn-laranja" onclick="publicar()">Publicar anúncio</button>
+    <button class="btn-cancelar" onclick="fecharModal('modal-publicar')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="fundo-modal" id="modal-admin">
+  <div class="modal">
+    <div id="admin-login">
+      <h2>🔐 Área de administradores</h2>
+      <p class="sub">Digite a senha de administrador para continuar.</p>
+      <input class="campo" type="password" id="admin-senha" placeholder="Senha"
+             onkeydown="if(event.key==='Enter')entrarAdmin()">
+      <button class="btn-cheio btn-roxo" onclick="entrarAdmin()">Entrar</button>
+      <button class="btn-cancelar" onclick="fecharModal('modal-admin')">Cancelar</button>
+    </div>
+    <div id="admin-painel" style="display:none">
+      <h2>Painel do administrador</h2>
+      <p class="sub" id="admin-resumo"></p>
+
+      <label class="rotulo">Adicionar administrador (telefone)</label>
+      <div style="display:flex;gap:9px">
+        <input class="campo" id="novo-admin" placeholder="(33) 99999-9999" style="margin-bottom:0">
+        <button class="btn btn-roxo" style="border-radius:12px" onclick="adicionarAdmin()">Adicionar</button>
+      </div>
+      <div style="height:14px"></div>
+      <label class="rotulo">Administradores</label>
+      <div class="lista-admin" id="lista-admins"></div>
+
+      <label class="rotulo">Usuários cadastrados neste aparelho</label>
+      <div class="lista-admin" id="lista-usuarios"></div>
+
+      <label class="rotulo">Anúncios publicados pelos usuários</label>
+      <div class="lista-admin" id="lista-anuncios-admin"></div>
+
+      <button class="btn-cancelar" onclick="fecharModal('modal-admin')">Fechar painel</button>
+    </div>
+  </div>
+</div>
+
+<div id="aviso-flutuante"></div>
 
 <script>
   // ====== CONFIGURAÇÃO ======
-  // WhatsApp que recebe os anúncios (administrador do grupo): país + DDD + número
-  const WHATSAPP_ADMIN = "5500000000000";
-  // Link de convite do grupo no WhatsApp (cole aqui quando tiver)
-  const LINK_GRUPO = "";
+  const WHATSAPP_ADMIN = "5500000000000"; // WhatsApp do administrador do grupo
+  const LINK_GRUPO = "";                  // link de convite do grupo
+  const SENHA_ADMIN = "admin";            // senha inicial da área de administradores
 
-  // ====== ANÚNCIOS ======
-  const anuncios = [
+  // ====== ANÚNCIOS FIXOS ======
+  const anunciosFixos = [
     { categoria:"Artesanato", foto:"lacos.jpg", titulo:"Laços infantis personalizados — Encanto dos Laços",
       desc:"Lindos modelos para deixar sua princesa ainda mais charmosa. Pedidos personalizados com nome: encomende com antecedência. Instagram: @encantodoslacos",
-      preco:"Sob encomenda", local:"Itanhomi", whatsapp:"5533997036035" },
+      preco:"Sob encomenda", estado:"Novo", local:"Itanhomi", whatsapp:"5533997036035", vendedor:"Encanto dos Laços" },
     { categoria:"Delivery", foto:"lanche.jpg", titulo:"Delivery de lanches até mais tarde",
       desc:"Lanchonetes da cidade com entrega no fim de semana e à noite. Peça pelo WhatsApp e receba em casa.",
-      preco:"Consultar cardápio", local:"Itanhomi", whatsapp:"" },
+      preco:"Consultar cardápio", estado:"", local:"Itanhomi", whatsapp:"", vendedor:"Comércio local" },
     { categoria:"Delivery", foto:"sorvete.jpg", titulo:"Sorveteria — sorvetes e picolés",
       desc:"Sorvetes de vários sabores para refrescar o dia. Confira os sabores e preços pelo WhatsApp.",
-      preco:"Consultar", local:"Itanhomi", whatsapp:"" },
+      preco:"Consultar", estado:"", local:"Itanhomi", whatsapp:"", vendedor:"Comércio local" },
     { categoria:"Eletrônicos", foto:"classificados.jpg", titulo:"Celulares e eletrônicos usados",
       desc:"Compre e venda celulares, TVs e eletrônicos com gente da própria cidade, sem frete e sem enrolação.",
-      preco:"Vários preços", local:"Itanhomi", whatsapp:"" },
+      preco:"Vários preços", estado:"Usado", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" },
     { categoria:"Veículos", foto:"classificados.jpg", titulo:"Motos, bicicletas e peças",
       desc:"Anuncie sua moto, bicicleta ou peças. Negócio fechado direto com o dono, aqui em Itanhomi.",
-      preco:"Vários preços", local:"Itanhomi", whatsapp:"" },
+      preco:"Vários preços", estado:"Usado", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" },
     { categoria:"Casa e móveis", foto:"classificados.jpg", titulo:"Móveis e itens para casa",
       desc:"Sofá, geladeira, fogão, cama e muito mais. Desapegue do que não usa e ache o que precisa.",
-      preco:"Vários preços", local:"Itanhomi", whatsapp:"" },
+      preco:"Vários preços", estado:"Usado", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" },
     { categoria:"Serviços", foto:"classificados.jpg", titulo:"Serviços e mão de obra",
       desc:"Pedreiro, eletricista, frete, manicure, confeitaria... Divulgue seu trabalho para mais de mil pessoas.",
-      preco:"Orçamento grátis", local:"Itanhomi e região", whatsapp:"" },
+      preco:"Orçamento grátis", estado:"", local:"Itanhomi e região", whatsapp:"", vendedor:"Comunidade" },
     { categoria:"Empregos", foto:"classificados.jpg", titulo:"Vagas e oportunidades",
       desc:"Empresas e comércios da cidade anunciando vagas. Fique de olho e compartilhe com quem precisa.",
-      preco:"", local:"Itanhomi", whatsapp:"" }
+      preco:"", estado:"", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" }
   ];
 
-  let categoriaAtual = "Todos";
-  const $ = id => document.getElementById(id);
+  // ====== ESTADO (salvo no aparelho) ======
+  const ler = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch { return padrao; } };
+  const salvar = (chave, valor) => localStorage.setItem(chave, JSON.stringify(valor));
 
+  let usuario = ler("olx_usuario", null);
+  let usuarios = ler("olx_usuarios", []);
+  let anunciosUsuarios = ler("olx_anuncios", []);
+  let administradores = ler("olx_admins", []);
+  let chat = ler("olx_chat", [
+    { nome:"Comunidade OLX Itanhomi", foto:"", texto:"Bem-vindo ao chat geral! 👋 Aqui você conversa com todo mundo da cidade. Respeite as regras e bons negócios!", hora:"" },
+    { nome:"Encanto dos Laços", foto:"", texto:"Estou aceitando encomendas de laços personalizados com nome 🎀", hora:"" }
+  ]);
+
+  let categoriaAtual = "Todos";
+  let fotoPerfilTemp = "";
+  let midiaTemp = { tipo:"", dados:"" };
+  let codigoGerado = "";
+  let adminLogado = false;
+
+  const $ = id => document.getElementById(id);
+  const soDigitos = s => (s || "").replace(/\D/g, "");
+  const escapar = s => (s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function avatarHTML(nome, foto){
+    if (foto) return `<span class="avatar"><img src="${foto}" alt=""></span>`;
+    return `<span class="avatar">${escapar((nome || "?").trim().charAt(0).toUpperCase())}</span>`;
+  }
+
+  let avisoTimer;
+  function avisar(texto){
+    const el = $("aviso-flutuante");
+    el.textContent = texto;
+    el.classList.add("mostrar");
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(() => el.classList.remove("mostrar"), 2600);
+  }
+
+  // ====== CONTA / LOGIN ======
+  function atualizarBarraUsuario(){
+    if (usuario){
+      $("quem").innerHTML = avatarHTML(usuario.nome, usuario.foto) + `<span>Olá, ${escapar(usuario.nome.split(" ")[0])}!</span>`;
+      $("btn-conta").textContent = "Sair";
+    } else {
+      $("quem").innerHTML = `<span>👋 Bem-vindo ao OLX Itanhomi</span>`;
+      $("btn-conta").textContent = "Entrar / Criar conta";
+    }
+  }
+  function acaoConta(){
+    if (usuario){
+      if (confirm("Quer sair da sua conta?")){
+        usuario = null; salvar("olx_usuario", null); atualizarBarraUsuario(); renderizarChat();
+        avisar("Você saiu da conta.");
+      }
+    } else abrirModal("modal-login");
+  }
+  function lerFotoPerfil(input){
+    const arquivo = input.files[0];
+    if (!arquivo) return;
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      fotoPerfilTemp = leitor.result;
+      $("previa-avatar").innerHTML = `<img src="${fotoPerfilTemp}" alt="">`;
+    };
+    leitor.readAsDataURL(arquivo);
+  }
+  function enviarCodigo(){
+    const nome = $("login-nome").value.trim();
+    const telefone = soDigitos($("login-telefone").value);
+    if (!nome){ alert("Informe seu nome."); return; }
+    if (telefone.length < 10){ alert("Informe um telefone válido com DDD."); return; }
+    codigoGerado = String(Math.floor(100000 + Math.random() * 900000));
+    $("telefone-confirmacao").textContent = $("login-telefone").value.trim();
+    // MODO DEMONSTRAÇÃO: sem servidor de SMS, o código aparece na tela.
+    // Na versão oficial, este código chega por SMS de verdade e não aparece aqui.
+    $("codigo-demo").innerHTML =
+      `📱 <b>Modo demonstração:</b> o SMS ainda não está ligado a um servidor, ` +
+      `então seu código aparece aqui: <b>${codigoGerado}</b>`;
+    $("login-passo-1").style.display = "none";
+    $("login-passo-2").style.display = "block";
+    $("login-codigo").focus();
+  }
+  function voltarPasso1(){
+    $("login-passo-2").style.display = "none";
+    $("login-passo-1").style.display = "block";
+  }
+  function confirmarCodigo(){
+    if ($("login-codigo").value.trim() !== codigoGerado){
+      alert("Código incorreto. Confira e tente de novo."); return;
+    }
+    const nome = $("login-nome").value.trim();
+    const telefone = soDigitos($("login-telefone").value);
+    usuario = { nome, telefone, foto: fotoPerfilTemp };
+    const existente = usuarios.findIndex(u => u.telefone === telefone);
+    if (existente >= 0) usuarios[existente] = usuario; else usuarios.push(usuario);
+    salvar("olx_usuario", usuario);
+    salvar("olx_usuarios", usuarios);
+    fecharModal("modal-login");
+    voltarPasso1();
+    $("login-codigo").value = "";
+    atualizarBarraUsuario(); renderizarChat();
+    avisar(`Conta confirmada! Bem-vindo(a), ${nome.split(" ")[0]} 🎉`);
+  }
+  function exigirLogin(){
+    if (usuario) return true;
+    avisar("Entre na sua conta para continuar.");
+    abrirModal("modal-login");
+    return false;
+  }
+
+  // ====== ANÚNCIOS ======
+  function todosAnuncios(){ return [...anunciosUsuarios, ...anunciosFixos]; }
   function montarCategorias(){
-    const cats = ["Todos", ...new Set(anuncios.map(a => a.categoria))];
+    const cats = ["Todos", ...new Set(todosAnuncios().map(a => a.categoria))];
     $("categorias").innerHTML = cats.map(c =>
       `<button class="${c===categoriaAtual?'ativo':''}" onclick="filtrar('${c}')">${c}</button>`).join("");
   }
@@ -184,24 +474,29 @@
 
   function renderizar(){
     const busca = $("busca").value.trim().toLowerCase();
-    const visiveis = anuncios.filter(a =>
+    const visiveis = todosAnuncios().filter(a =>
       (categoriaAtual==="Todos" || a.categoria===categoriaAtual) &&
       (a.titulo.toLowerCase().includes(busca) || a.desc.toLowerCase().includes(busca) ||
        a.categoria.toLowerCase().includes(busca)));
     $("grade").innerHTML = visiveis.length ? visiveis.map(a => `
       <article class="anuncio">
-        <div class="foto"><img src="${a.foto}" alt="${a.titulo}" loading="lazy"></div>
+        <div class="foto">
+          ${a.video ? `<video src="${a.video}" controls preload="metadata"></video>`
+                    : `<img src="${a.foto || "classificados.jpg"}" alt="${escapar(a.titulo)}" loading="lazy">`}
+          ${a.estado ? `<span class="selo-estado ${a.estado==="Usado"?"usado":""}">${a.estado}</span>` : ""}
+        </div>
         <div class="corpo">
-          <span class="tag">${a.categoria}</span>
-          <h3>${a.titulo}</h3>
-          <p class="desc">${a.desc}</p>
-          ${a.preco ? `<p class="preco">${a.preco}</p>` : ""}
-          <p class="local">📍 ${a.local}</p>
-          <button class="contato" onclick="contato('${a.whatsapp}','${a.titulo.replace(/'/g,"\\'")}')">
+          <span class="tag">${escapar(a.categoria)}</span>
+          <h3>${escapar(a.titulo)}</h3>
+          <p class="desc">${escapar(a.desc)}</p>
+          ${a.preco ? `<p class="preco">${escapar(a.preco)}</p>` : ""}
+          <p class="local">📍 ${escapar(a.local || "Itanhomi")}</p>
+          <div class="vendedor">${avatarHTML(a.vendedor, a.vendedorFoto)}<span>${escapar(a.vendedor || "Vendedor")}</span></div>
+          <button class="contato" onclick="contato('${a.whatsapp || ""}','${escapar(a.titulo).replace(/'/g,"\\'")}')">
             💬 Chamar no WhatsApp</button>
         </div>
       </article>`).join("")
-      : `<div class="vazio">😕 Nenhum anúncio encontrado para “${busca}”.<br>Que tal anunciar o seu?</div>`;
+      : `<div class="vazio">😕 Nenhum anúncio encontrado para “${escapar(busca)}”.<br>Que tal anunciar o seu?</div>`;
   }
 
   function contato(numero, titulo){
@@ -209,23 +504,160 @@
     const msg = `Olá! Vi o anúncio "${titulo}" no site OLX Itanhomi e quero mais informações.`;
     window.open(`https://wa.me/${destino}?text=${encodeURIComponent(msg)}`, "_blank");
   }
-
-  function anunciar(){
-    const msg = `Olá! Quero anunciar no OLX Itanhomi.\n\n` +
-      `Produto/serviço: \nPreço: \nDescrição: \nMeu nome: `;
-    window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(msg)}`, "_blank");
-  }
-
   function entrarGrupo(){
     if (LINK_GRUPO) window.open(LINK_GRUPO, "_blank");
-    else {
-      const msg = `Olá! Quero entrar no grupo OLX Itanhomi no WhatsApp.`;
-      window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
+    else window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent("Olá! Quero entrar no grupo OLX Itanhomi no WhatsApp.")}`, "_blank");
   }
 
+  // ====== PUBLICAR ======
+  function abrirPublicar(){
+    if (!exigirLogin()) return;
+    abrirModal("modal-publicar");
+  }
+  function lerMidia(input){
+    const arquivo = input.files[0];
+    if (!arquivo) return;
+    if (arquivo.size > 3 * 1024 * 1024){
+      alert("Arquivo muito grande para esta versão (máx. 3 MB). Escolha uma foto ou vídeo menor.");
+      input.value = ""; return;
+    }
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      const ehVideo = arquivo.type.startsWith("video");
+      midiaTemp = { tipo: ehVideo ? "video" : "foto", dados: leitor.result };
+      $("previa-foto").style.display = ehVideo ? "none" : "block";
+      $("previa-video").style.display = ehVideo ? "block" : "none";
+      if (ehVideo) $("previa-video").src = leitor.result;
+      else $("previa-foto").src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  }
+  function publicar(){
+    const titulo = $("pub-titulo").value.trim();
+    const precoBruto = $("pub-preco").value.trim();
+    const desc = $("pub-desc").value.trim();
+    if (!titulo){ alert("Informe o título do anúncio."); return; }
+    if (!precoBruto){ alert("Informe o preço."); return; }
+    if (!desc){ alert("Escreva uma descrição do produto."); return; }
+    const precoNumero = parseFloat(precoBruto.replace(/\./g,"").replace(",","."));
+    const preco = isNaN(precoNumero) ? precoBruto
+      : "R$ " + precoNumero.toFixed(2).replace(".", ",");
+    anunciosUsuarios.unshift({
+      id: Date.now(),
+      categoria: $("pub-categoria").value,
+      titulo, desc, preco,
+      estado: $("pub-estado").value,
+      foto: midiaTemp.tipo === "foto" ? midiaTemp.dados : "",
+      video: midiaTemp.tipo === "video" ? midiaTemp.dados : "",
+      local: "Itanhomi",
+      whatsapp: "55" + usuario.telefone,
+      vendedor: usuario.nome,
+      vendedorFoto: usuario.foto
+    });
+    try { salvar("olx_anuncios", anunciosUsuarios); }
+    catch { alert("Espaço do aparelho cheio para salvar a mídia. Tente uma foto menor."); anunciosUsuarios.shift(); return; }
+    fecharModal("modal-publicar");
+    $("pub-titulo").value = $("pub-preco").value = $("pub-desc").value = "";
+    $("pub-midia").value = "";
+    $("previa-foto").style.display = $("previa-video").style.display = "none";
+    midiaTemp = { tipo:"", dados:"" };
+    categoriaAtual = "Todos";
+    montarCategorias(); renderizar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    avisar("Anúncio publicado! 🎉");
+  }
+
+  // ====== CHAT GERAL ======
+  function renderizarChat(){
+    $("chat-caixa").innerHTML = chat.map(m => {
+      const minha = usuario && m.telefone === usuario.telefone;
+      return `<div class="msg ${minha ? "minha" : ""}">
+        ${avatarHTML(m.nome, m.foto)}
+        <div class="balao"><b>${escapar(m.nome)}</b>${escapar(m.texto)}
+        ${m.hora ? `<br><small>${m.hora}</small>` : ""}</div>
+      </div>`;
+    }).join("");
+    $("chat-caixa").scrollTop = $("chat-caixa").scrollHeight;
+  }
+  function enviarChat(){
+    if (!exigirLogin()) return;
+    const texto = $("chat-texto").value.trim();
+    if (!texto) return;
+    chat.push({
+      nome: usuario.nome, telefone: usuario.telefone, foto: usuario.foto, texto,
+      hora: new Date().toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" })
+    });
+    if (chat.length > 200) chat = chat.slice(-200);
+    salvar("olx_chat", chat);
+    $("chat-texto").value = "";
+    renderizarChat();
+  }
+
+  // ====== ADMIN ======
+  function abrirAdmin(){
+    $("admin-login").style.display = adminLogado ? "none" : "block";
+    $("admin-painel").style.display = adminLogado ? "block" : "none";
+    if (adminLogado) montarPainelAdmin();
+    abrirModal("modal-admin");
+  }
+  function entrarAdmin(){
+    if ($("admin-senha").value !== SENHA_ADMIN){
+      alert("Senha incorreta."); return;
+    }
+    adminLogado = true;
+    $("admin-senha").value = "";
+    $("admin-login").style.display = "none";
+    $("admin-painel").style.display = "block";
+    montarPainelAdmin();
+  }
+  function montarPainelAdmin(){
+    $("admin-resumo").textContent =
+      `${usuarios.length} usuário(s) cadastrado(s) • ${anunciosUsuarios.length} anúncio(s) de usuários • ${administradores.length} administrador(es) extra(s)`;
+    $("lista-admins").innerHTML = administradores.length
+      ? administradores.map((tel, i) => `<div class="linha"><span>🛡️ ${escapar(tel)}</span>
+          <button onclick="removerAdmin(${i})">Remover</button></div>`).join("")
+      : `<div class="linha"><span>Nenhum administrador extra ainda.</span></div>`;
+    $("lista-usuarios").innerHTML = usuarios.length
+      ? usuarios.map(u => `<div class="linha"><span>${escapar(u.nome)}<br><small>${escapar(u.telefone)}</small></span></div>`).join("")
+      : `<div class="linha"><span>Nenhum usuário cadastrado ainda.</span></div>`;
+    $("lista-anuncios-admin").innerHTML = anunciosUsuarios.length
+      ? anunciosUsuarios.map((a, i) => `<div class="linha"><span>${escapar(a.titulo)}<br><small>${escapar(a.vendedor)} • ${escapar(a.preco)}</small></span>
+          <button onclick="removerAnuncio(${i})">Excluir</button></div>`).join("")
+      : `<div class="linha"><span>Nenhum anúncio de usuário ainda.</span></div>`;
+  }
+  function adicionarAdmin(){
+    const telefone = soDigitos($("novo-admin").value);
+    if (telefone.length < 10){ alert("Informe um telefone válido com DDD."); return; }
+    if (administradores.includes(telefone)){ alert("Esse número já é administrador."); return; }
+    administradores.push(telefone);
+    salvar("olx_admins", administradores);
+    $("novo-admin").value = "";
+    montarPainelAdmin();
+    avisar("Administrador adicionado 🛡️");
+  }
+  function removerAdmin(i){
+    administradores.splice(i, 1);
+    salvar("olx_admins", administradores);
+    montarPainelAdmin();
+  }
+  function removerAnuncio(i){
+    if (!confirm("Excluir este anúncio?")) return;
+    anunciosUsuarios.splice(i, 1);
+    salvar("olx_anuncios", anunciosUsuarios);
+    montarPainelAdmin(); montarCategorias(); renderizar();
+  }
+
+  // ====== MODAIS ======
+  function abrirModal(id){ $(id).classList.add("aberto"); }
+  function fecharModal(id){ $(id).classList.remove("aberto"); }
+  document.querySelectorAll(".fundo-modal").forEach(fundo => {
+    fundo.addEventListener("click", e => { if (e.target === fundo) fundo.classList.remove("aberto"); });
+  });
+
+  atualizarBarraUsuario();
   montarCategorias();
   renderizar();
+  renderizarChat();
 </script>
 </body>
 </html>
