@@ -153,6 +153,44 @@
   .lista-admin .linha:last-child{border-bottom:none}
   .lista-admin button{background:#ffe9e9;color:#c1121f;border:none;border-radius:8px;
     padding:6px 11px;font-weight:700;font-size:12.5px}
+  /* chat em tela cheia */
+  #pagina-chat{display:none;position:fixed;inset:0;z-index:90;background:#faf8ff;
+    flex-direction:column}
+  #pagina-chat.aberta{display:flex}
+  .chat-topo{background:linear-gradient(150deg,var(--roxo),var(--roxo-escuro));color:#fff;
+    padding:14px 16px;display:flex;align-items:center;gap:13px}
+  .chat-topo button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    color:#fff;border-radius:999px;width:40px;height:40px;font-size:18px;flex:0 0 40px}
+  .chat-topo h2{font-size:18px;line-height:1.25}
+  .chat-topo small{color:#e4d8ff;font-size:12.5px}
+  #pagina-chat .chat-caixa{flex:1;height:auto;border:none;border-radius:0;background:transparent}
+  #pagina-chat .chat-enviar{margin:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    background:#fff;border-top:1px solid var(--linha)}
+
+  /* otimização para celular */
+  @media (max-width:560px){
+    .hero{padding:26px 14px 22px}
+    .hero h1{font-size:26px}
+    .hero .slogan{font-size:12.5px;letter-spacing:1px}
+    .logo{width:76px;height:76px}
+    .hero .acoes .btn{flex:1 1 42%;padding:12px 8px;font-size:14px}
+    .numeros{gap:7px}
+    .numero{flex:1;padding:9px 6px;font-size:11.5px}
+    .numero b{font-size:17px}
+    main{padding:16px 10px 16px}
+    .grade{grid-template-columns:repeat(2,1fr);gap:10px}
+    .anuncio .foto{height:104px}
+    .anuncio .corpo{padding:11px}
+    .anuncio h3{font-size:14px}
+    .anuncio .desc{font-size:12px}
+    .anuncio .preco{font-size:16px}
+    .anuncio .contato{font-size:12.5px;padding:10px 4px}
+    .bloco{padding:16px 14px}
+    .modal{padding:20px 16px 24px}
+    #anunciar-fixo{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+    .barra-usuario{font-size:12.5px;padding:8px 12px}
+    .secao{font-size:18px}
+  }
   #aviso-flutuante{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:100;
     background:var(--texto);color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;
     font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
@@ -193,14 +231,10 @@
   <h2 class="secao">Anúncios em destaque</h2>
   <div class="grade" id="grade"></div>
 
-  <section class="bloco" id="chat">
+  <section class="bloco" style="text-align:center">
     <h2>💬 Chat geral da comunidade</h2>
-    <div class="chat-caixa" id="chat-caixa"></div>
-    <div class="chat-enviar">
-      <input id="chat-texto" placeholder="Escreva sua mensagem..." maxlength="300"
-             onkeydown="if(event.key==='Enter')enviarChat()">
-      <button onclick="enviarChat()">Enviar</button>
-    </div>
+    <p style="margin-bottom:14px">Converse com todo mundo de Itanhomi em tempo real: tire dúvidas, negocie e fique por dentro das novidades.</p>
+    <button class="btn btn-roxo" onclick="irParaChat()">Abrir o chat geral</button>
   </section>
 
   <section class="bloco">
@@ -329,6 +363,23 @@
 
       <button class="btn-cancelar" onclick="fecharModal('modal-admin')">Fechar painel</button>
     </div>
+  </div>
+</div>
+
+<!-- CHAT GERAL (janela separada, tela cheia) -->
+<div id="pagina-chat">
+  <div class="chat-topo">
+    <button onclick="fecharChat()" aria-label="Voltar">←</button>
+    <div>
+      <h2>💬 Chat geral</h2>
+      <small>Comunidade OLX Itanhomi</small>
+    </div>
+  </div>
+  <div class="chat-caixa" id="chat-caixa"></div>
+  <div class="chat-enviar">
+    <input id="chat-texto" placeholder="Escreva sua mensagem..." maxlength="300"
+           onkeydown="if(event.key==='Enter')enviarChat()">
+    <button onclick="enviarChat()">Enviar</button>
   </div>
 </div>
 
@@ -503,8 +554,14 @@
     return false;
   }
   function irParaChat(){
-    document.getElementById("chat").scrollIntoView({ behavior:"smooth" });
-    setTimeout(() => $("chat-texto").focus(), 600);
+    $("pagina-chat").classList.add("aberta");
+    document.body.style.overflow = "hidden";
+    renderizarChat();
+    setTimeout(() => $("chat-texto").focus(), 250);
+  }
+  function fecharChat(){
+    $("pagina-chat").classList.remove("aberta");
+    document.body.style.overflow = "";
   }
 
   // ====== ANÚNCIOS ======
