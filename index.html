@@ -397,33 +397,8 @@
   const LINK_GRUPO = "";                  // link de convite do grupo
   const SENHA_ADMIN = "admin";            // senha inicial da área de administradores
 
-  // ====== ANÚNCIOS FIXOS ======
-  const anunciosFixos = [
-    { categoria:"Artesanato", foto:"lacos.jpg", titulo:"Laços infantis personalizados — Encanto dos Laços",
-      desc:"Lindos modelos para deixar sua princesa ainda mais charmosa. Pedidos personalizados com nome: encomende com antecedência. Instagram: @encantodoslacos",
-      preco:"Sob encomenda", estado:"Novo", local:"Itanhomi", whatsapp:"5533997036035", vendedor:"Encanto dos Laços" },
-    { categoria:"Delivery", foto:"lanche.jpg", titulo:"Delivery de lanches até mais tarde",
-      desc:"Lanchonetes da cidade com entrega no fim de semana e à noite. Peça pelo WhatsApp e receba em casa.",
-      preco:"Consultar cardápio", estado:"", local:"Itanhomi", whatsapp:"", vendedor:"Comércio local" },
-    { categoria:"Delivery", foto:"sorvete.jpg", titulo:"Sorveteria — sorvetes e picolés",
-      desc:"Sorvetes de vários sabores para refrescar o dia. Confira os sabores e preços pelo WhatsApp.",
-      preco:"Consultar", estado:"", local:"Itanhomi", whatsapp:"", vendedor:"Comércio local" },
-    { categoria:"Eletrônicos", foto:"classificados.jpg", titulo:"Celulares e eletrônicos usados",
-      desc:"Compre e venda celulares, TVs e eletrônicos com gente da própria cidade, sem frete e sem enrolação.",
-      preco:"Vários preços", estado:"Usado", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" },
-    { categoria:"Veículos", foto:"classificados.jpg", titulo:"Motos, bicicletas e peças",
-      desc:"Anuncie sua moto, bicicleta ou peças. Negócio fechado direto com o dono, aqui em Itanhomi.",
-      preco:"Vários preços", estado:"Usado", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" },
-    { categoria:"Casa e móveis", foto:"classificados.jpg", titulo:"Móveis e itens para casa",
-      desc:"Sofá, geladeira, fogão, cama e muito mais. Desapegue do que não usa e ache o que precisa.",
-      preco:"Vários preços", estado:"Usado", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" },
-    { categoria:"Serviços", foto:"classificados.jpg", titulo:"Serviços e mão de obra",
-      desc:"Pedreiro, eletricista, frete, manicure, confeitaria... Divulgue seu trabalho para mais de mil pessoas.",
-      preco:"Orçamento grátis", estado:"", local:"Itanhomi e região", whatsapp:"", vendedor:"Comunidade" },
-    { categoria:"Empregos", foto:"classificados.jpg", titulo:"Vagas e oportunidades",
-      desc:"Empresas e comércios da cidade anunciando vagas. Fique de olho e compartilhe com quem precisa.",
-      preco:"", estado:"", local:"Itanhomi", whatsapp:"", vendedor:"Comunidade" }
-  ];
+  // ====== ANÚNCIOS FIXOS (nenhum: só entram anúncios reais dos usuários) ======
+  const anunciosFixos = [];
 
   // ====== ESTADO (salvo no aparelho) ======
   const ler = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch { return padrao; } };
@@ -434,8 +409,7 @@
   let anunciosUsuarios = ler("olx_anuncios", []);
   let administradores = ler("olx_admins", []);
   let chat = ler("olx_chat", [
-    { nome:"Comunidade OLX Itanhomi", foto:"", texto:"Bem-vindo ao chat geral! 👋 Aqui você conversa com todo mundo da cidade. Respeite as regras e bons negócios!", hora:"" },
-    { nome:"Encanto dos Laços", foto:"", texto:"Estou aceitando encomendas de laços personalizados com nome 🎀", hora:"" }
+    { nome:"Comunidade OLX Itanhomi", foto:"", texto:"Bem-vindo ao chat geral! 👋 Aqui você conversa com todo mundo da cidade. Respeite as regras e bons negócios!", hora:"" }
   ]);
 
   let categoriaAtual = "Todos";
@@ -604,7 +578,7 @@
             💬 Chamar no WhatsApp</button>
         </div>
       </article>`).join("")
-      : `<div class="vazio">😕 Nenhum anúncio encontrado para “${escapar(busca)}”.<br>Que tal anunciar o seu?</div>`;
+      : `<div class="vazio">${busca ? `😕 Nenhum anúncio encontrado para “${escapar(busca)}”.` : "📭 Ainda não há anúncios por aqui."}<br><br>Seja o primeiro a anunciar, é grátis!</div>`;
   }
 
   function contato(numero, titulo){
