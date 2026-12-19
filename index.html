@@ -141,6 +141,10 @@
     font-weight:800;margin-top:6px}
   .btn-cancelar{width:100%;background:none;border:none;color:var(--suave);padding:12px;font-size:14px}
   .duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .abas{display:flex;background:#f1e8ff;border-radius:999px;padding:5px;margin-bottom:18px}
+  .abas button{flex:1;border:none;background:none;border-radius:999px;padding:11px;
+    font-size:15px;font-weight:700;color:var(--roxo)}
+  .abas button.ativa{background:var(--roxo);color:#fff}
   .previa-midia{width:100%;max-height:210px;object-fit:cover;border-radius:13px;
     margin-bottom:11px;display:none}
   .lista-admin{border:1px solid var(--linha);border-radius:13px;padding:6px 14px;margin-bottom:14px}
@@ -224,15 +228,21 @@
 <div class="fundo-modal" id="modal-login">
   <div class="modal">
     <div id="login-passo-1">
-      <h2>Criar conta / Entrar</h2>
-      <p class="sub">Informe seu nome e telefone. Enviaremos um código de confirmação por SMS para validar seu login.</p>
-      <div class="foto-perfil">
+      <div class="abas">
+        <button id="aba-entrar" class="ativa" onclick="trocarAba('entrar')">Entrar</button>
+        <button id="aba-criar" onclick="trocarAba('criar')">Criar conta</button>
+      </div>
+      <h2 id="login-titulo">Entrar na sua conta</h2>
+      <p class="sub" id="login-sub">Informe seu telefone cadastrado. Enviaremos um código de confirmação por SMS para validar seu login.</p>
+      <div class="foto-perfil" id="bloco-foto" style="display:none">
         <div class="avatar" id="previa-avatar">👤</div>
         <label for="foto-input">📷 Foto de perfil</label>
         <input type="file" id="foto-input" accept="image/*" hidden onchange="lerFotoPerfil(this)">
       </div>
-      <label class="rotulo">Seu nome</label>
-      <input class="campo" id="login-nome" placeholder="Ex.: Maria Silva">
+      <div id="bloco-nome" style="display:none">
+        <label class="rotulo">Seu nome</label>
+        <input class="campo" id="login-nome" placeholder="Ex.: Maria Silva">
+      </div>
       <label class="rotulo">Número de telefone (WhatsApp)</label>
       <input class="campo" id="login-telefone" placeholder="(33) 99999-9999" inputmode="tel">
       <button class="btn-cheio btn-roxo" onclick="enviarCodigo()">Enviar código por SMS</button>
@@ -375,6 +385,19 @@
   let fotoPerfilTemp = "";
   let midiaTemp = { tipo:"", dados:"" };
   let codigoGerado = "";
+  let modoLogin = "entrar";
+  function trocarAba(modo){
+    modoLogin = modo;
+    $("aba-entrar").classList.toggle("ativa", modo === "entrar");
+    $("aba-criar").classList.toggle("ativa", modo === "criar");
+    const criar = modo === "criar";
+    $("bloco-foto").style.display = criar ? "flex" : "none";
+    $("bloco-nome").style.display = criar ? "block" : "none";
+    $("login-titulo").textContent = criar ? "Criar sua conta" : "Entrar na sua conta";
+    $("login-sub").textContent = criar
+      ? "Informe seu nome, foto e telefone. Enviaremos um código de confirmação por SMS para validar seu cadastro."
+      : "Informe seu telefone cadastrado. Enviaremos um código de confirmação por SMS para validar seu login.";
+  }
   let adminLogado = false;
 
   const $ = id => document.getElementById(id);
@@ -426,8 +449,18 @@
   function enviarCodigo(){
     const nome = $("login-nome").value.trim();
     const telefone = soDigitos($("login-telefone").value);
-    if (!nome){ alert("Informe seu nome."); return; }
     if (telefone.length < 10){ alert("Informe um telefone válido com DDD."); return; }
+    if (modoLogin === "criar" && !nome){ alert("Informe seu nome."); return; }
+    if (modoLogin === "entrar" && !usuarios.some(u => u.telefone === telefone)){
+      alert("Esse telefone ainda não tem conta. Toque em 'Criar conta' para se cadastrar.");
+      trocarAba("criar");
+      return;
+    }
+    if (modoLogin === "criar" && usuarios.some(u => u.telefone === telefone)){
+      alert("Esse telefone já tem conta. Toque em 'Entrar' para acessar.");
+      trocarAba("entrar");
+      return;
+    }
     codigoGerado = String(Math.floor(100000 + Math.random() * 900000));
     $("telefone-confirmacao").textContent = $("login-telefone").value.trim();
     // MODO DEMONSTRAÇÃO: sem servidor de SMS, o código aparece na tela.
@@ -447,9 +480,10 @@
     if ($("login-codigo").value.trim() !== codigoGerado){
       alert("Código incorreto. Confira e tente de novo."); return;
     }
-    const nome = $("login-nome").value.trim();
     const telefone = soDigitos($("login-telefone").value);
-    usuario = { nome, telefone, foto: fotoPerfilTemp };
+    const salvo = usuarios.find(u => u.telefone === telefone);
+    const nome = modoLogin === "entrar" && salvo ? salvo.nome : $("login-nome").value.trim();
+    usuario = { nome, telefone, foto: fotoPerfilTemp || (salvo ? salvo.foto : "") };
     const existente = usuarios.findIndex(u => u.telefone === telefone);
     if (existente >= 0) usuarios[existente] = usuario; else usuarios.push(usuario);
     salvar("olx_usuario", usuario);
