@@ -82,6 +82,8 @@
   .anuncio .vendedor .avatar{width:28px;height:28px;font-size:13px}
   .anuncio .contato{margin-top:12px;width:100%;background:#25d366;color:#fff;border:none;
     border-radius:11px;padding:11px;font-size:14px;font-weight:700}
+  .anuncio .cardapio{margin-top:9px;width:100%;background:var(--laranja);color:#fff;border:none;
+    border-radius:11px;padding:11px;font-size:14px;font-weight:700}
   .vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:46px 16px}
 
   .bloco{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:20px;margin-top:18px}
@@ -324,6 +326,8 @@
       <option>Artesanato</option><option>Delivery</option><option>Serviços</option>
       <option>Empregos</option><option>Outros</option>
     </select>
+    <label class="rotulo">Link do cardápio digital (opcional — para lanchonetes e delivery)</label>
+    <input class="campo" id="pub-cardapio" placeholder="Ex.: https://meucardapio.com.br/minhalanchonete" inputmode="url">
     <label class="rotulo">Descrição</label>
     <textarea class="campo" id="pub-desc" rows="3" placeholder="Descreva o produto: estado, tempo de uso, o que acompanha..."></textarea>
     <button class="btn-cheio btn-laranja" onclick="publicar()">Publicar anúncio</button>
@@ -593,6 +597,7 @@
           ${a.preco ? `<p class="preco">${escapar(a.preco)}</p>` : ""}
           <p class="local">📍 ${escapar(a.local || "Itanhomi")}</p>
           <div class="vendedor">${avatarHTML(a.vendedor, a.vendedorFoto)}<span>${escapar(a.vendedor || "Vendedor")}</span></div>
+          ${a.linkCardapio ? `<button class="cardapio" onclick="window.open('${escapar(a.linkCardapio)}','_blank')">🍔 Ver cardápio digital</button>` : ""}
           <button class="contato" onclick="contato('${a.whatsapp || ""}','${escapar(a.titulo).replace(/'/g,"\\'")}')">
             💬 Chamar no WhatsApp</button>
         </div>
@@ -640,6 +645,8 @@
     if (!titulo){ alert("Informe o título do anúncio."); return; }
     if (!precoBruto){ alert("Informe o preço."); return; }
     if (!desc){ alert("Escreva uma descrição do produto."); return; }
+    let linkCardapio = $("pub-cardapio").value.trim();
+    if (linkCardapio && !/^https?:\/\//i.test(linkCardapio)) linkCardapio = "https://" + linkCardapio;
     const precoNumero = parseFloat(precoBruto.replace(/\./g,"").replace(",","."));
     const preco = isNaN(precoNumero) ? precoBruto
       : "R$ " + precoNumero.toFixed(2).replace(".", ",");
@@ -653,12 +660,13 @@
       local: "Itanhomi",
       whatsapp: "55" + usuario.telefone,
       vendedor: usuario.nome,
-      vendedorFoto: usuario.foto
+      vendedorFoto: usuario.foto,
+      linkCardapio
     });
     try { salvar("olx_anuncios", anunciosUsuarios); }
     catch { alert("Espaço do aparelho cheio para salvar a mídia. Tente uma foto menor."); anunciosUsuarios.shift(); return; }
     fecharModal("modal-publicar");
-    $("pub-titulo").value = $("pub-preco").value = $("pub-desc").value = "";
+    $("pub-titulo").value = $("pub-preco").value = $("pub-desc").value = $("pub-cardapio").value = "";
     $("pub-midia").value = "";
     $("previa-foto").style.display = $("previa-video").style.display = "none";
     midiaTemp = { tipo:"", dados:"" };
