@@ -326,8 +326,10 @@
       <option>Artesanato</option><option>Delivery</option><option>Serviços</option>
       <option>Empregos</option><option>Outros</option>
     </select>
-    <label class="rotulo">Link do cardápio digital (opcional — para lanchonetes e delivery)</label>
-    <input class="campo" id="pub-cardapio" placeholder="Ex.: https://meucardapio.com.br/minhalanchonete" inputmode="url">
+    <div style="background:#fff4e5;border:1.5px dashed var(--laranja);border-radius:13px;padding:13px 14px 3px;margin-bottom:11px">
+      <label class="rotulo" style="color:#b35c00">🍔 É lanchonete? Link do cardápio digital (opcional)</label>
+      <input class="campo" id="pub-cardapio" placeholder="Cole o link do cardápio aqui" inputmode="url">
+    </div>
     <label class="rotulo">Descrição</label>
     <textarea class="campo" id="pub-desc" rows="3" placeholder="Descreva o produto: estado, tempo de uso, o que acompanha..."></textarea>
     <button class="btn-cheio btn-laranja" onclick="publicar()">Publicar anúncio</button>
