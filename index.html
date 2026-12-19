@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLX Itanhomi — Compra, Venda e Anúncios</title>
+<meta name="description" content="Grupo de compra e venda de Itanhomi: anúncios, negócios e classificados da cidade. Compre, venda e divulgue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --roxo:#6e0ad6; --roxo-escuro:#4a067f; --laranja:#ff7a00; --verde:#00a651;
+    --fundo:#f6f4fb; --card:#fff; --texto:#241b33; --suave:#7a7290; --linha:#e7e1f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Poppins',Arial,sans-serif;background:var(--fundo);color:var(--texto)}
+  button{font-family:inherit;cursor:pointer}
+
+  .hero{background:linear-gradient(150deg,var(--roxo),var(--roxo-escuro));color:#fff;
+    padding:38px 18px 30px;text-align:center;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+    background:rgba(255,122,0,.28);right:-120px;top:-160px}
+  .logo{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#fff;
+    display:grid;place-items:center;position:relative;z-index:1;
+    box-shadow:0 12px 30px rgba(0,0,0,.3);border:4px solid var(--verde)}
+  .logo b{font-size:30px;font-weight:800;color:var(--roxo);letter-spacing:-1px}
+  .logo b i{font-style:normal;color:var(--laranja)}
+  .hero h1{font-size:32px;font-weight:800;position:relative;z-index:1}
+  .hero .slogan{font-size:15px;font-weight:600;letter-spacing:1.5px;margin-top:6px;position:relative;z-index:1}
+  .hero p{color:#e4d8ff;font-size:14.5px;margin-top:10px;position:relative;z-index:1}
+  .hero .acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+  .btn{border:none;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:700;text-decoration:none;display:inline-block}
+  .btn-laranja{background:var(--laranja);color:#fff}
+  .btn-verde{background:#25d366;color:#fff}
+  .numeros{display:flex;gap:10px;justify-content:center;margin-top:24px;position:relative;z-index:1;flex-wrap:wrap}
+  .numero{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    border-radius:14px;padding:10px 18px;font-size:13px}
+  .numero b{display:block;font-size:19px}
+
+  .topo-fixo{position:sticky;top:0;z-index:30;background:rgba(246,244,251,.94);
+    backdrop-filter:blur(10px);padding:14px 16px 10px;border-bottom:1px solid var(--linha)}
+  .busca{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#fff;
+    border:1px solid var(--linha);border-radius:999px;padding:0 18px}
+  .busca input{flex:1;border:none;outline:none;font-size:15px;padding:14px 0;font-family:inherit;background:none}
+  .categorias{max-width:760px;margin:12px auto 2px;display:flex;gap:8px;overflow-x:auto;
+    padding-bottom:4px;scrollbar-width:none}
+  .categorias::-webkit-scrollbar{display:none}
+  .categorias button{flex:0 0 auto;background:#fff;border:1px solid var(--linha);color:var(--texto);
+    border-radius:999px;padding:9px 17px;font-size:13.5px;font-weight:500;white-space:nowrap}
+  .categorias button.ativo{background:var(--roxo);border-color:var(--roxo);color:#fff;font-weight:700}
+
+  main{max-width:760px;margin:0 auto;padding:20px 14px 20px}
+  .secao{font-size:20px;font-weight:800;margin:8px 2px 14px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+  .anuncio{background:var(--card);border:1px solid var(--linha);border-radius:18px;overflow:hidden;
+    box-shadow:0 2px 10px rgba(74,6,127,.06);animation:surge .3s ease both;display:flex;flex-direction:column}
+  @keyframes surge{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .anuncio .foto{height:150px;background:linear-gradient(145deg,#efe7ff,#ffe9d6)}
+  .anuncio .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .anuncio .corpo{padding:14px;display:flex;flex-direction:column;flex:1}
+  .tag{align-self:flex-start;background:#f1e8ff;color:var(--roxo);font-size:11px;font-weight:700;
+    border-radius:6px;padding:3px 8px;text-transform:uppercase;letter-spacing:.4px}
+  .anuncio h3{font-size:16px;font-weight:700;margin:8px 0 5px;line-height:1.35}
+  .anuncio .desc{color:var(--suave);font-size:13px;line-height:1.5;flex:1}
+  .anuncio .preco{color:var(--verde);font-weight:800;font-size:19px;margin-top:10px}
+  .anuncio .local{color:var(--suave);font-size:12.5px;margin-top:3px}
+  .anuncio .contato{margin-top:12px;width:100%;background:#25d366;color:#fff;border:none;
+    border-radius:11px;padding:11px;font-size:14px;font-weight:700}
+  .vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:46px 16px}
+
+  .bloco{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:20px;margin-top:18px}
+  .bloco h2{font-size:19px;margin-bottom:12px}
+  .bloco p,.bloco li{color:#4c4364;font-size:14.5px;line-height:1.65}
+  .bloco ul{padding-left:20px}
+  .bloco li{margin-bottom:7px}
+  .aviso{background:#fff7e8;border:1px solid #ffe1ae;border-radius:13px;padding:13px 15px;
+    font-size:14px;color:#7a5200;margin-top:14px;line-height:1.55}
+
+  footer{text-align:center;color:var(--suave);font-size:13px;padding:26px 16px 110px;line-height:1.8}
+  #anunciar-fixo{position:fixed;left:14px;right:14px;bottom:14px;z-index:40;max-width:732px;
+    margin:0 auto;background:var(--laranja);color:#fff;border:none;border-radius:16px;
+    padding:16px;font-size:16px;font-weight:800;box-shadow:0 14px 30px rgba(255,122,0,.45)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo"><b>OL<i>X</i></b></div>
+  <h1>OLX — ITANHOMI</h1>
+  <p class="slogan">COMPRA • VENDA • ANÚNCIOS • NEGÓCIOS</p>
+  <p>📢 Grupo de compra e venda de Itanhomi — classificados, compre, venda e divulgue 🤝</p>
+  <div class="acoes">
+    <button class="btn btn-laranja" onclick="anunciar()">📣 Anunciar grátis</button>
+    <button class="btn btn-verde" onclick="entrarGrupo()">💬 Entrar no grupo</button>
+  </div>
+  <div class="numeros">
+    <div class="numero"><b>1.055</b>membros no grupo</div>
+    <div class="numero"><b>331</b>mídias e anúncios</div>
+    <div class="numero"><b>100%</b>Itanhomi e região</div>
+  </div>
+</header>
+
+<div class="topo-fixo">
+  <div class="busca">🔎<input id="busca" placeholder="Buscar anúncio: lanche, laço, celular..." oninput="renderizar()"></div>
+  <nav class="categorias" id="categorias"></nav>
+</div>
+
+<main>
+  <h2 class="secao">Anúncios em destaque</h2>
+  <div class="grade" id="grade"></div>
+
+  <section class="bloco">
+    <h2>⚠️ Regras importantes</h2>
+    <ul>
+      <li>Anuncie com foto, preço e descrição clara do produto ou serviço.</li>
+      <li>Respeite os outros membros: nada de ofensas, spam ou correntes.</li>
+      <li>Negocie com segurança: prefira encontrar em local público e confira o produto antes de pagar.</li>
+      <li>Produto vendido? Avise no anúncio para não gerar procura à toa.</li>
+      <li>Anúncios repetidos em excesso podem ser removidos pelos administradores.</li>
+    </ul>
+    <div class="aviso">💡 Dica: anúncio com foto boa e preço vende muito mais rápido. Capriche na foto!</div>
+  </section>
+
+  <section class="bloco">
+    <h2>Como anunciar</h2>
+    <p>1. Toque em <b>Anunciar grátis</b> aqui no site.<br>
+       2. Preencha o que você quer vender ou divulgar.<br>
+       3. A mensagem chega pronta no WhatsApp dos administradores.<br>
+       4. Seu anúncio entra no grupo e aqui no site.</p>
+  </section>
+</main>
+
+<footer>
+  OLX Itanhomi — compra, venda e divulgação da nossa cidade<br>
+  Feito para a comunidade de Itanhomi e região
+</footer>
+
+<button id="anunciar-fixo" onclick="anunciar()">📣 Quero anunciar grátis</button>
+
+<script>
+  // ====== CONFIGURAÇÃO ======
+  // WhatsApp que recebe os anúncios (administrador do grupo): país + DDD + número
+  const WHATSAPP_ADMIN = "5500000000000";
+  // Link de convite do grupo no WhatsApp (cole aqui quando tiver)
+  const LINK_GRUPO = "";
+
+  // ====== ANÚNCIOS ======
+  const anuncios = [
+    { categoria:"Artesanato", foto:"lacos.jpg", titulo:"Laços infantis personalizados — Encanto dos Laços",
+      desc:"Lindos modelos para deixar sua princesa ainda mais charmosa. Pedidos personalizados com nome: encomende com antecedência. Instagram: @encantodoslacos",
+      preco:"Sob encomenda", local:"Itanhomi", whatsapp:"5533997036035" },
+    { categoria:"Delivery", foto:"lanche.jpg", titulo:"Delivery de lanches até mais tarde",
+      desc:"Lanchonetes da cidade com entrega no fim de semana e à noite. Peça pelo WhatsApp e receba em casa.",
+      preco:"Consultar cardápio", local:"Itanhomi", whatsapp:"" },
+    { categoria:"Delivery", foto:"sorvete.jpg", titulo:"Sorveteria — sorvetes e picolés",
+      desc:"Sorvetes de vários sabores para refrescar o dia. Confira os sabores e preços pelo WhatsApp.",
+      preco:"Consultar", local:"Itanhomi", whatsapp:"" },
+    { categoria:"Eletrônicos", foto:"classificados.jpg", titulo:"Celulares e eletrônicos usados",
+      desc:"Compre e venda celulares, TVs e eletrônicos com gente da própria cidade, sem frete e sem enrolação.",
+      preco:"Vários preços", local:"Itanhomi", whatsapp:"" },
+    { categoria:"Veículos", foto:"classificados.jpg", titulo:"Motos, bicicletas e peças",
+      desc:"Anuncie sua moto, bicicleta ou peças. Negócio fechado direto com o dono, aqui em Itanhomi.",
+      preco:"Vários preços", local:"Itanhomi", whatsapp:"" },
+    { categoria:"Casa e móveis", foto:"classificados.jpg", titulo:"Móveis e itens para casa",
+      desc:"Sofá, geladeira, fogão, cama e muito mais. Desapegue do que não usa e ache o que precisa.",
+      preco:"Vários preços", local:"Itanhomi", whatsapp:"" },
+    { categoria:"Serviços", foto:"classificados.jpg", titulo:"Serviços e mão de obra",
+      desc:"Pedreiro, eletricista, frete, manicure, confeitaria... Divulgue seu trabalho para mais de mil pessoas.",
+      preco:"Orçamento grátis", local:"Itanhomi e região", whatsapp:"" },
+    { categoria:"Empregos", foto:"classificados.jpg", titulo:"Vagas e oportunidades",
+      desc:"Empresas e comércios da cidade anunciando vagas. Fique de olho e compartilhe com quem precisa.",
+      preco:"", local:"Itanhomi", whatsapp:"" }
+  ];
+
+  let categoriaAtual = "Todos";
+  const $ = id => document.getElementById(id);
+
+  function montarCategorias(){
+    const cats = ["Todos", ...new Set(anuncios.map(a => a.categoria))];
+    $("categorias").innerHTML = cats.map(c =>
+      `<button class="${c===categoriaAtual?'ativo':''}" onclick="filtrar('${c}')">${c}</button>`).join("");
+  }
+  function filtrar(c){ categoriaAtual = c; montarCategorias(); renderizar(); }
+
+  function renderizar(){
+    const busca = $("busca").value.trim().toLowerCase();
+    const visiveis = anuncios.filter(a =>
+      (categoriaAtual==="Todos" || a.categoria===categoriaAtual) &&
+      (a.titulo.toLowerCase().includes(busca) || a.desc.toLowerCase().includes(busca) ||
+       a.categoria.toLowerCase().includes(busca)));
+    $("grade").innerHTML = visiveis.length ? visiveis.map(a => `
+      <article class="anuncio">
+        <div class="foto"><img src="${a.foto}" alt="${a.titulo}" loading="lazy"></div>
+        <div class="corpo">
+          <span class="tag">${a.categoria}</span>
+          <h3>${a.titulo}</h3>
+          <p class="desc">${a.desc}</p>
+          ${a.preco ? `<p class="preco">${a.preco}</p>` : ""}
+          <p class="local">📍 ${a.local}</p>
+          <button class="contato" onclick="contato('${a.whatsapp}','${a.titulo.replace(/'/g,"\\'")}')">
+            💬 Chamar no WhatsApp</button>
+        </div>
+      </article>`).join("")
+      : `<div class="vazio">😕 Nenhum anúncio encontrado para “${busca}”.<br>Que tal anunciar o seu?</div>`;
+  }
+
+  function contato(numero, titulo){
+    const destino = numero || WHATSAPP_ADMIN;
+    const msg = `Olá! Vi o anúncio "${titulo}" no site OLX Itanhomi e quero mais informações.`;
+    window.open(`https://wa.me/${destino}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function anunciar(){
+    const msg = `Olá! Quero anunciar no OLX Itanhomi.\n\n` +
+      `Produto/serviço: \nPreço: \nDescrição: \nMeu nome: `;
+    window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  function entrarGrupo(){
+    if (LINK_GRUPO) window.open(LINK_GRUPO, "_blank");
+    else {
+      const msg = `Olá! Quero entrar no grupo OLX Itanhomi no WhatsApp.`;
+      window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  }
+
+  montarCategorias();
+  renderizar();
+</script>
+</body>
+</html>
