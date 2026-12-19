@@ -118,6 +118,8 @@
   /* modais */
   .fundo-modal{display:none;position:fixed;inset:0;background:rgba(36,27,51,.55);z-index:80;
     align-items:flex-end;justify-content:center}
+  #modal-login{background:linear-gradient(160deg,var(--roxo),var(--roxo-escuro));align-items:center;padding:16px}
+  #modal-login .modal{border-radius:24px}
   .fundo-modal.aberto{display:flex}
   .modal{background:#fff;width:100%;max-width:520px;max-height:93vh;overflow:auto;
     border-radius:24px 24px 0 0;padding:24px 22px 28px;animation:sobe .28s ease}
@@ -168,9 +170,11 @@
   <div class="acoes">
     <button class="btn btn-laranja" onclick="abrirPublicar()">📣 Anunciar grátis</button>
     <button class="btn btn-verde" onclick="entrarGrupo()">💬 Entrar no grupo</button>
+    <button class="btn" style="background:#fff;color:var(--roxo)" onclick="irParaChat()">💬 Chat geral</button>
+    <button class="btn" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5)" onclick="abrirAdmin()">🔐 Administração</button>
   </div>
   <div class="numeros">
-    <div class="numero"><b>1.055</b>membros no grupo</div>
+    <div class="numero"><b id="total-membros">0</b>membros cadastrados no site</div>
     <div class="numero"><b>331</b>mídias e anúncios</div>
     <div class="numero"><b>100%</b>Itanhomi e região</div>
   </div>
@@ -453,14 +457,20 @@
     fecharModal("modal-login");
     voltarPasso1();
     $("login-codigo").value = "";
-    atualizarBarraUsuario(); renderizarChat();
+    atualizarBarraUsuario(); renderizarChat(); atualizarContadores();
     avisar(`Conta confirmada! Bem-vindo(a), ${nome.split(" ")[0]} 🎉`);
+    if (acaoAposLogin === "publicar"){ acaoAposLogin = null; setTimeout(() => abrirModal("modal-publicar"), 350); }
   }
-  function exigirLogin(){
+  let acaoAposLogin = null;
+  function exigirLogin(acao){
     if (usuario) return true;
-    avisar("Entre na sua conta para continuar.");
+    acaoAposLogin = acao || null;
     abrirModal("modal-login");
     return false;
+  }
+  function irParaChat(){
+    document.getElementById("chat").scrollIntoView({ behavior:"smooth" });
+    setTimeout(() => $("chat-texto").focus(), 600);
   }
 
   // ====== ANÚNCIOS ======
@@ -511,7 +521,7 @@
 
   // ====== PUBLICAR ======
   function abrirPublicar(){
-    if (!exigirLogin()) return;
+    if (!exigirLogin("publicar")) return; // sem login: vai direto pra página de login
     abrirModal("modal-publicar");
   }
   function lerMidia(input){
@@ -654,7 +664,11 @@
     fundo.addEventListener("click", e => { if (e.target === fundo) fundo.classList.remove("aberto"); });
   });
 
+  function atualizarContadores(){
+    $("total-membros").textContent = usuarios.length;
+  }
   atualizarBarraUsuario();
+  atualizarContadores();
   montarCategorias();
   renderizar();
   renderizarChat();
