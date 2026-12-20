@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OLX Itanhomi — Compra, Venda e Anúncios</title>
 <meta name="description" content="Grupo de compra e venda de Itanhomi: anúncios, negócios e classificados da cidade. Compre, venda e divulgue.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6e0ad6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OLX Itanhomi">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" type="image/png" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -216,6 +224,7 @@
     <button class="btn btn-verde" onclick="entrarGrupo()">💬 Entrar no grupo</button>
     <button class="btn" style="background:#fff;color:var(--roxo)" onclick="irParaChat()">💬 Chat geral</button>
     <button class="btn" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5)" onclick="abrirAdmin()">🔐 Administração</button>
+    <button class="btn" id="btn-instalar" style="background:#fff;color:var(--roxo);display:none" onclick="instalarApp()">📲 Instalar aplicativo</button>
   </div>
   <div class="numeros">
     <div class="numero"><b id="total-membros">0</b>membros cadastrados no site</div>
@@ -742,6 +751,30 @@
   function atualizarContadores(){
     $("total-membros").textContent = usuarios.length;
   }
+  // ====== APLICATIVO (PWA) ======
+  if ("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  let promptInstalacao = null;
+  window.addEventListener("beforeinstallprompt", evento => {
+    evento.preventDefault();
+    promptInstalacao = evento;
+    $("btn-instalar").style.display = "inline-block";
+  });
+  async function instalarApp(){
+    if (!promptInstalacao){
+      alert("Para instalar: toque no menu do navegador (⋮) e escolha 'Instalar aplicativo' ou 'Adicionar à tela inicial'.");
+      return;
+    }
+    promptInstalacao.prompt();
+    const escolha = await promptInstalacao.userChoice;
+    if (escolha.outcome === "accepted"){
+      $("btn-instalar").style.display = "none";
+      avisar("Aplicativo instalado! 🎉");
+    }
+    promptInstalacao = null;
+  }
+
   atualizarBarraUsuario();
   atualizarContadores();
   montarCategorias();
